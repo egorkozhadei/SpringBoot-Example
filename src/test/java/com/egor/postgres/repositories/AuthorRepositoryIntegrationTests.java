@@ -1,4 +1,4 @@
-package com.egor.postgres.dao.implementation;
+package com.egor.postgres.repositories;
 
 import com.egor.postgres.TestDataUtil;
 import com.egor.postgres.domain.Author;
@@ -9,7 +9,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -17,21 +16,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @ExtendWith(SpringExtension.class)
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
-public class AuthorDaoImplementationIntegrationTests {
-    private AuthorDaoImplementation sut;
+public class AuthorRepositoryIntegrationTests {
+    private AuthorRepository sut;
 
     @Autowired
-    public AuthorDaoImplementationIntegrationTests(AuthorDaoImplementation sut) {
+    public AuthorRepositoryIntegrationTests(AuthorRepository sut) {
         this.sut = sut;
     }
 
     @Test
     public void testThatAuthorCanBeCreatedAndRecalled() {
         Author author = TestDataUtil.getTestAuthorA();
-        sut.create(author);
-        Optional<Author> result = sut.findOne(author.getId());
+        Author savedAuthor = sut.save(author);
+
+        Optional<Author> result = sut.findById(savedAuthor.getId());
         assertThat(result).isPresent();
-        assertThat(result.get()).isEqualTo(author);
+        assertThat(result.get()).isEqualTo(savedAuthor);
     }
 
     @Test
@@ -39,33 +39,33 @@ public class AuthorDaoImplementationIntegrationTests {
         Author authorA = TestDataUtil.getTestAuthorA();
         Author authorB = TestDataUtil.getTestAuthorB();
         Author authorC = TestDataUtil.getTestAuthorC();
-        sut.create(authorA);
-        sut.create(authorB);
-        sut.create(authorC);
+        sut.save(authorA);
+        sut.save(authorB);
+        sut.save(authorC);
 
-        List<Author> result = sut.find();
+        Iterable<Author> result = sut.findAll();
         assertThat(result).hasSize(3).contains(authorA, authorB, authorC);
     }
 
     @Test
     public void testThatAuthorCanBeUpdated() {
         Author authorA = TestDataUtil.getTestAuthorA();
-        sut.create(authorA);
-        authorA.setName("UPDATED");
-        sut.update(authorA.getId(), authorA);
-        Optional<Author> result = sut.findOne(authorA.getId());
+        Author savedAuthor = sut.save(authorA);
+        savedAuthor.setName("UPDATED");
+        sut.save(savedAuthor);
+        Optional<Author> result = sut.findById(savedAuthor.getId());
 
         assertThat(result).isPresent();
-        assertThat(result.get()).isEqualTo(authorA);
+        assertThat(result.get()).isEqualTo(savedAuthor);
     }
 
     @Test
     public void testThatAuthorCanBeDeleted() {
         Author author = TestDataUtil.getTestAuthorA();
-        sut.create(author);
-        sut.delete(author.getId());
+        Author savedAuthor = sut.save(author);
+        sut.deleteById(savedAuthor.getId());
 
-        Optional<Author> result = sut.findOne(author.getId());
+        Optional<Author> result = sut.findById(savedAuthor.getId());
 
         assertThat(result).isEmpty();
     }

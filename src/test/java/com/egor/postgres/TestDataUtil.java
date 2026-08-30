@@ -9,7 +9,6 @@ public final class TestDataUtil {
 
     public static Author getTestAuthorA() {
         return Author.builder()
-                .id(1L)
                 .name("Abigail Rose")
                 .age(80)
                 .build();
@@ -17,7 +16,6 @@ public final class TestDataUtil {
 
     public static Author getTestAuthorB() {
         return Author.builder()
-                .id(2L)
                 .name("Abigail Rose")
                 .age(82)
                 .build();
@@ -25,33 +23,32 @@ public final class TestDataUtil {
 
     public static Author getTestAuthorC() {
         return Author.builder()
-                .id(3L)
                 .name("Abigail Rose")
                 .age(83)
                 .build();
     }
 
-    public static Book getTestBookA() {
+    public static Book getTestBookA(final Author author) {
         return Book.builder()
                 .isbn("978-1-2345-6789-0")
                 .title("The Shadow in the Attic")
-                .authorId(1L)
+                .author(author)
                 .build();
     }
 
-    public static Book getTestBookB() {
+    public static Book getTestBookB(final Author author) {
         return Book.builder()
                 .isbn("978-1-2345-6789-1")
                 .title("The Shadow in the Attic 2")
-                .authorId(1L)
+                .author(author)
                 .build();
     }
 
-    public static Book getTestBookC() {
+    public static Book getTestBookC(final Author author) {
         return Book.builder()
                 .isbn("978-1-2345-6789-2")
                 .title("The Shadow in the Attic 3")
-                .authorId(1L)
+                .author(author)
                 .build();
     }
 }
