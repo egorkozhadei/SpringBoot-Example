@@ -9,22 +9,22 @@ public final class TestDataUtil {
 
     public static Author getTestAuthorA() {
         return Author.builder()
-                .name("Abigail Rose")
+                .name("Abigail Blake")
                 .age(80)
                 .build();
     }
 
     public static Author getTestAuthorB() {
         return Author.builder()
-                .name("Abigail Rose")
-                .age(82)
+                .name("Thomas Green")
+                .age(44)
                 .build();
     }
 
     public static Author getTestAuthorC() {
         return Author.builder()
-                .name("Abigail Rose")
-                .age(83)
+                .name("Jessee Casey")
+                .age(24)
                 .build();
     }
 
@@ -39,7 +39,7 @@ public final class TestDataUtil {
     public static Book getTestBookB(final Author author) {
         return Book.builder()
                 .isbn("978-1-2345-6789-1")
-                .title("The Shadow in the Attic 2")
+                .title("The Sun in the Basement")
                 .author(author)
                 .build();
     }
@@ -47,7 +47,7 @@ public final class TestDataUtil {
     public static Book getTestBookC(final Author author) {
         return Book.builder()
                 .isbn("978-1-2345-6789-2")
-                .title("The Shadow in the Attic 3")
+                .title("The Dark in the Attic")
                 .author(author)
                 .build();
     }
