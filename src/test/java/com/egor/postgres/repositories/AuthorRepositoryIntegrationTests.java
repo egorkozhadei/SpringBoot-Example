@@ -82,4 +82,17 @@ public class AuthorRepositoryIntegrationTests {
         Iterable<Author> result = sut.ageLessThan(50);
         assertThat(result).contains(savedAuthorB, savedAuthorC);
     }
+
+    @Test
+    public void testThatGetAuthorsWithAgeGreaterThan() {
+        Author testAuthorA = TestDataUtil.getTestAuthorA();
+        Author testAuthorB = TestDataUtil.getTestAuthorB();
+        Author testAuthorC = TestDataUtil.getTestAuthorC();
+        Author savedAuthorA = sut.save(testAuthorA);
+        Author savedAuthorB = sut.save(testAuthorB);
+        Author savedAuthorC = sut.save(testAuthorC);
+
+        Iterable<Author> result = sut.findAuthorsWithAgeGreaterThan(50);
+        assertThat(result).contains(savedAuthorA);
+    }
 }
